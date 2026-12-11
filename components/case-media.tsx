@@ -81,7 +81,7 @@ function CursorDisc({
     >
       <span
         className={cn(
-          "-translate-1/2 grid size-12 scale-50 place-items-center rounded-full bg-accent text-accent-ink opacity-0 transition-[opacity,scale] duration-200 ease-out",
+          "bg-accent text-accent-ink grid size-12 -translate-1/2 scale-50 place-items-center rounded-full opacity-0 transition-[opacity,scale] duration-200 ease-out",
           className
         )}
       >
@@ -236,7 +236,7 @@ export function CaseFrame({
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-(--card-radius) border border-hairline bg-media"
+      className="border-hairline bg-media relative w-full overflow-hidden rounded-(--card-radius) border"
       style={{ aspectRatio: media.ratio }}
     >
       {!open && (
@@ -259,7 +259,7 @@ export function CaseFrame({
         onPointerEnter={pointer.follow}
         onPointerMove={pointer.follow}
         onPointerLeave={pointer.forget}
-        className="group absolute inset-0 cursor-zoom-in pointer-fine:cursor-none focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:-outline-offset-4"
+        className="group absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--focus-ring)] pointer-fine:cursor-none"
       >
         <span className="sr-only">
           {labels.enlarge}: {media.alt}
@@ -285,7 +285,7 @@ export function CaseFrame({
         <button
           type="button"
           onClick={play}
-          className="absolute inset-0 hidden place-items-center bg-black/20 text-white transition-colors hover:bg-black/30 focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2 motion-reduce:grid"
+          className="absolute inset-0 hidden place-items-center bg-black/20 text-white transition-colors hover:bg-black/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)] motion-reduce:grid"
         >
           <span className="sr-only">
             {labels.playClip}: {media.alt}
@@ -381,11 +381,11 @@ function Lightbox({
       aria-label={media.alt}
       onClick={close}
       onPointerMove={pointer.follow}
-      className="group/lightbox fixed inset-0 z-100 grid cursor-zoom-out pointer-fine:cursor-none place-items-center bg-surface/90 p-(--lightbox-pad) backdrop-blur-md [--lightbox-pad:16px] lg:[--lightbox-pad:40px]"
+      className="group/lightbox bg-surface/90 fixed inset-0 z-100 grid cursor-zoom-out place-items-center p-(--lightbox-pad) backdrop-blur-md [--lightbox-pad:16px] lg:[--lightbox-pad:40px] pointer-fine:cursor-none"
     >
       <ViewTransition name={name} share="morph" default="none">
         <div
-          className="relative overflow-hidden rounded-(--card-radius) bg-media"
+          className="bg-media relative overflow-hidden rounded-(--card-radius)"
           style={{
             aspectRatio: media.ratio,
             // As wide as the pane allows, unless that would run taller
@@ -454,7 +454,7 @@ function Lightbox({
         // aside rather than sitting on top of it.
         onPointerEnter={() => setOverClose(true)}
         onPointerLeave={() => setOverClose(false)}
-        className="absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full bg-surface-raised text-ink transition-colors hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+        className="bg-surface-raised text-ink hover:bg-overlay-hover absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
       >
         <span className="sr-only">{closeLabel}</span>
         <IconX size={18} aria-hidden />

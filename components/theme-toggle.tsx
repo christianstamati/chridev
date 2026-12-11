@@ -35,7 +35,7 @@ export function ThemeToggle({ labels }: { labels: Dictionary["theme"] }) {
       title={labels.hint}
       whileTap={reduced ? undefined : { scale: 0.92 }}
       transition={{ duration: 0.15 }}
-      className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised text-ink-muted transition-colors hover:bg-overlay-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+      className="bg-surface-raised text-ink-muted hover:bg-overlay-hover hover:text-ink flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
     >
       {mounted ? (
         // `mode="wait"` so the outgoing glyph clears before the next arrives.

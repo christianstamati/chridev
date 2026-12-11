@@ -93,11 +93,11 @@ export function LocaleSwitch({ label }: { label: string }) {
             aria-label={LOCALE_NAMES[locale]}
             title={LOCALE_NAMES[locale]}
             onClick={() => remember(locale)}
-            className="flex size-9 items-center justify-center rounded-full bg-surface-raised transition-colors hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+            className="bg-surface-raised hover:bg-overlay-hover flex size-9 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
           >
             {/* The hairline keeps the white of the tricolore from melting
                 into a light surface. */}
-            <span className="size-5 overflow-hidden rounded-full ring-1 ring-hairline">
+            <span className="ring-hairline size-5 overflow-hidden rounded-full ring-1">
               <Flag />
             </span>
           </Link>

@@ -98,7 +98,7 @@ export function ProjectCard({ project }: { project: Project }) {
       className="motion-safe-only group relative block w-full overflow-hidden rounded-(--card-radius) outline-hidden focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface)]"
     >
       <div
-        className="relative w-full overflow-hidden rounded-(--card-radius) border border-hairline bg-media"
+        className="border-hairline bg-media relative w-full overflow-hidden rounded-(--card-radius) border"
         style={{ aspectRatio: project.ratio }}
       >
         {media}

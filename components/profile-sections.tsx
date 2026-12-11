@@ -56,7 +56,7 @@ function RichText({ runs }: { runs: readonly TextRun[] }) {
             rel="noreferrer noopener"
             className={cn(
               tone,
-              "underline decoration-[color:var(--rule)] underline-offset-4 transition-colors hover:text-ink hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-4"
+              "hover:text-ink underline decoration-[color:var(--rule)] underline-offset-4 transition-colors hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--focus-ring)]"
             )}
           >
             {run.text}
@@ -88,7 +88,7 @@ function Section({
           the content: 8px above, 20px below. Equidistant, it belonged to
           neither, which is what made the 18px/16px step feel thin. */}
       <h2 className="t-heading text-ink">{heading}</h2>
-      <Separator className="mt-2 mb-5 bg-hairline" />
+      <Separator className="bg-hairline mt-2 mb-5" />
       <div className="flex flex-col gap-4">{children}</div>
     </section>
   )
@@ -122,14 +122,14 @@ export async function Intro() {
 
       {/* Full-contrast by default; the `dim` runs recede so the phrases
           around them carry the emphasis. */}
-      <p className="t-lead text-pretty text-ink">
+      <p className="t-lead text-ink text-pretty">
         <RichText runs={profile.intro} />
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
         <SectionLink
           to="contact"
-          className="t-meta inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+          className="t-meta bg-accent text-accent-ink inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
         >
           {t.intro.getInTouch}
           <IconMail size={15} aria-hidden />
@@ -140,7 +140,7 @@ export async function Intro() {
             send it as a download, so a rebuilt CV needs no redeploy. */}
         <a
           href={`/${locale}/cv`}
-          className="t-meta inline-flex w-fit items-center gap-1.5 rounded-full bg-surface-raised px-4 py-2 font-semibold text-ink transition-colors hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+          className="t-meta bg-surface-raised text-ink hover:bg-overlay-hover inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
         >
           {t.intro.downloadCv}
           <IconFileDownload size={15} aria-hidden />
@@ -180,7 +180,7 @@ export async function Skills() {
       <div className="flex flex-col gap-7">
         {skills.map((group, i) => (
           <div key={group.title} className="flex gap-4">
-            <span className="t-body w-6 shrink-0 text-ink-muted">{i + 1}.</span>
+            <span className="t-body text-ink-muted w-6 shrink-0">{i + 1}.</span>
             <div className="flex flex-col gap-1.5">
               <h3 className="t-body text-ink">{group.title}</h3>
               <ul className="flex flex-col gap-1">
@@ -242,7 +242,7 @@ export async function StackMarquee() {
           return (
             <span
               key={tool.name}
-              className="t-lead inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-medium text-ink-muted"
+              className="t-lead text-ink-muted inline-flex shrink-0 items-center gap-2.5 font-medium whitespace-nowrap"
             >
               {mark && (
                 <svg
@@ -275,7 +275,7 @@ export async function Experience() {
           <li key={`${job.role}-${job.start}`} className="flex flex-col gap-1">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="t-body text-ink">{job.role}</h3>
-              <span className="t-meta shrink-0 text-ink-muted">
+              <span className="t-meta text-ink-muted shrink-0">
                 {jobPeriod(job, "year", locale)}
               </span>
             </div>
@@ -287,7 +287,7 @@ export async function Experience() {
                 href={job.href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="t-meta w-fit text-ink-muted underline decoration-[color:var(--rule)] underline-offset-4 transition-colors hover:text-ink hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-4"
+                className="t-meta text-ink-muted hover:text-ink w-fit underline decoration-[color:var(--rule)] underline-offset-4 transition-colors hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--focus-ring)]"
               >
                 {job.company}
               </a>
@@ -295,9 +295,9 @@ export async function Experience() {
               <span className="t-meta text-ink-muted">{job.company}</span>
             )}
             {typeof job.summary === "string" ? (
-              <p className="t-meta mt-2 text-ink-muted">{job.summary}</p>
+              <p className="t-meta text-ink-muted mt-2">{job.summary}</p>
             ) : (
-              <ul className="t-meta mt-2 flex list-disc flex-col gap-1 pl-4 text-ink-muted">
+              <ul className="t-meta text-ink-muted mt-2 flex list-disc flex-col gap-1 pl-4">
                 {job.summary.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -322,7 +322,7 @@ export async function Contact() {
       <div className="mt-2 flex flex-col items-start gap-2">
         <a
           href={`mailto:${contact.email}`}
-          className="t-lead wrap-anywhere text-ink underline decoration-[color:var(--rule)] underline-offset-[6px] transition-colors hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-4"
+          className="t-lead text-ink wrap-anywhere underline decoration-[color:var(--rule)] underline-offset-[6px] transition-colors hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--focus-ring)]"
         >
           {contact.email}
         </a>
@@ -335,7 +335,7 @@ export async function Contact() {
               href={s.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="t-body text-ink-muted underline decoration-[color:var(--rule)] underline-offset-[6px] transition-colors hover:text-ink hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-4"
+              className="t-body text-ink-muted hover:text-ink underline decoration-[color:var(--rule)] underline-offset-[6px] transition-colors hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--focus-ring)]"
             >
               {s.label}
             </a>
@@ -353,7 +353,7 @@ export async function Footer() {
   ])
   return (
     <footer className="flex flex-col pt-2">
-      <Separator className="mb-5 bg-hairline" />
+      <Separator className="bg-hairline mb-5" />
       <div className="flex items-center justify-between gap-4">
         <span className="t-meta text-ink-muted">
           © {new Date().getFullYear()} {profile.name}. {t.footer.rights}

@@ -81,7 +81,7 @@ export default async function Home() {
           <div className="flex justify-start">
             <SectionLink
               to="contact"
-              className="t-meta inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+              className="t-meta bg-accent text-accent-ink inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
             >
               {t.startProject}
               <IconArrowRight size={15} aria-hidden />

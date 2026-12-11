@@ -39,7 +39,7 @@ export function Pane({
         >
           {/* Scaled rather than sized: composited, so it keeps up with a fast
               scroll. The scale comes from globals.css or, failing that, JS. */}
-          <div ref={bar} className="pane-progress h-full bg-accent" />
+          <div ref={bar} className="pane-progress bg-accent h-full" />
         </div>
       )}
 

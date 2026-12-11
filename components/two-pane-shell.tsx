@@ -111,7 +111,7 @@ export function TwoPaneShell({
             tab/tabpanel semantics would describe a widget that isn't there.
             Two toggle buttons say exactly what this is at every width. */}
         <div className="flex shrink-0 justify-center px-5 pt-4 pb-3 lg:hidden">
-          <div className="inline-flex rounded-full bg-surface-raised p-1">
+          <div className="bg-surface-raised inline-flex rounded-full p-1">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -119,7 +119,7 @@ export function TwoPaneShell({
                 aria-pressed={side === t.id}
                 onClick={() => setSide(t.id)}
                 className={cn(
-                  "t-body inline-flex items-center gap-2 rounded-full px-6 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2",
+                  "t-body inline-flex items-center gap-2 rounded-full px-6 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]",
                   side === t.id ? "bg-accent text-accent-ink" : "text-ink-muted"
                 )}
               >

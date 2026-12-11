@@ -22,7 +22,7 @@ export function ScrollTopButton({ label }: { label: string }) {
         const pane = ref.current?.closest(".pane")
         pane?.scrollTo({ top: 0, behavior: "smooth" })
       }}
-      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-raised text-ink-muted transition-colors hover:bg-overlay-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+      className="bg-surface-raised text-ink-muted hover:bg-overlay-hover hover:text-ink flex size-9 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
     >
       <IconArrowUp size={17} aria-hidden />
     </button>

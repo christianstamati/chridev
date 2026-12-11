@@ -123,7 +123,7 @@ export function Marquee({
       // auto grid column grew to fit every logo in a row, thousands of pixels
       // wide, and no section below was ever visible enough to reveal.
       className={cn(
-        "cursor-grab touch-pan-y select-none overflow-hidden contain-inline-size active:cursor-grabbing",
+        "cursor-grab touch-pan-y overflow-hidden contain-inline-size select-none active:cursor-grabbing",
         "[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]",
         className
       )}

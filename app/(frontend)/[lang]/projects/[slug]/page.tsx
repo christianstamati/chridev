@@ -71,7 +71,7 @@ const CAPTION_HEIGHT = 0.12
  */
 function Caption({ title, text }: { title: string; text: string }) {
   return (
-    <figcaption className="t-meta pt-2 pb-4 text-ink-muted">
+    <figcaption className="t-meta text-ink-muted pt-2 pb-4">
       <span className="text-ink">{title}</span> {text}
     </figcaption>
   )
@@ -135,7 +135,7 @@ export default async function ProjectPage({
             <div className="flex items-center justify-between gap-4">
               <Link
                 href={`/${locale}#work`}
-                className="t-meta inline-flex w-fit items-center gap-2 rounded-full bg-surface-raised px-3 py-1.5 text-ink transition-colors hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+                className="t-meta bg-surface-raised text-ink hover:bg-overlay-hover inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
               >
                 <IconArrowLeft size={13} aria-hidden />
                 {t.project.back}
@@ -145,7 +145,7 @@ export default async function ProjectPage({
 
             <div className="flex flex-col gap-3">
               <h1 className="t-name text-ink">{project.title}</h1>
-              <p className="t-lead text-balance text-ink-muted">
+              <p className="t-lead text-ink-muted text-balance">
                 {project.excerpt}
               </p>
             </div>
@@ -155,7 +155,7 @@ export default async function ProjectPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="t-meta inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+                className="t-meta bg-accent text-accent-ink inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
               >
                 {t.project.live}
                 <IconArrowUpRight size={15} aria-hidden />
@@ -171,7 +171,7 @@ export default async function ProjectPage({
                 // margin sits under the label rather than a gap on the group,
                 // so stacked values keep plain line spacing.
                 <div key={m.label} className="flex flex-col">
-                  <dt className="t-meta mb-1 text-ink-muted">{m.label}</dt>
+                  <dt className="t-meta text-ink-muted mb-1">{m.label}</dt>
                   {m.values.map((value) => (
                     <dd key={value} className="t-body text-ink">
                       {m.href ? (
@@ -179,7 +179,7 @@ export default async function ProjectPage({
                           href={m.href}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="underline decoration-[color:var(--rule)] underline-offset-4 transition-colors hover:text-ink hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-4"
+                          className="hover:text-ink underline decoration-[color:var(--rule)] underline-offset-4 transition-colors hover:decoration-[color:var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--focus-ring)]"
                         >
                           {value}
                         </a>
@@ -199,7 +199,7 @@ export default async function ProjectPage({
           <Reveal>
             <section id="challenge" className="flex flex-col">
               <h2 className="t-heading text-ink">{t.project.challenge}</h2>
-              <Separator className="mt-2 mb-5 bg-hairline" />
+              <Separator className="bg-hairline mt-2 mb-5" />
               <Paragraphs text={project.challenge} />
             </section>
           </Reveal>
@@ -207,7 +207,7 @@ export default async function ProjectPage({
           <Reveal>
             <section id="solution" className="flex flex-col">
               <h2 className="t-heading text-ink">{t.project.solution}</h2>
-              <Separator className="mt-2 mb-5 bg-hairline" />
+              <Separator className="bg-hairline mt-2 mb-5" />
               <Paragraphs text={project.solution} />
             </section>
           </Reveal>
@@ -216,7 +216,7 @@ export default async function ProjectPage({
             <Reveal>
               <section id="results" className="flex flex-col">
                 <h2 className="t-heading text-ink">{t.project.results}</h2>
-                <Separator className="mt-2 mb-5 bg-hairline" />
+                <Separator className="bg-hairline mt-2 mb-5" />
                 <Paragraphs text={project.results} />
               </section>
             </Reveal>
@@ -226,7 +226,7 @@ export default async function ProjectPage({
             <Reveal>
               <section id="team" className="flex flex-col">
                 <h2 className="t-heading text-ink">{t.project.team}</h2>
-                <Separator className="mt-2 mb-5 bg-hairline" />
+                <Separator className="bg-hairline mt-2 mb-5" />
                 <ul className="flex flex-col gap-2">
                   {project.team.map((member) => (
                     <li
@@ -234,7 +234,7 @@ export default async function ProjectPage({
                       className="flex items-baseline justify-between gap-4"
                     >
                       <span className="t-body text-ink">{member.name}</span>
-                      <span className="t-meta shrink-0 text-ink-muted">
+                      <span className="t-meta text-ink-muted shrink-0">
                         {member.role}
                       </span>
                     </li>
@@ -319,7 +319,7 @@ export default async function ProjectPage({
           <div className="flex justify-start">
             <SectionLink
               to="contact"
-              className="t-meta inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-[color:var(--focus-ring)] focus-visible:outline-offset-2"
+              className="t-meta bg-accent text-accent-ink inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
             >
               {t.startProject}
               <IconArrowRight size={15} aria-hidden />
